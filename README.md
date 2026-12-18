@@ -63,6 +63,26 @@ published static dashboard. Regenerate its aggregate snapshot after updating out
 python scripts/generate_dashboard_snapshot.py
 ```
 
+### Vercel static dashboard
+
+Vercel does not host the Streamlit server directly. This repository includes a
+separate static, interactive dashboard built from the generated result CSVs and
+aggregate snapshot; it makes no database or model calls and does not include raw
+messages, transcripts, reports, debug files, or credentials.
+
+Deploy from the repository root with the Vercel CLI:
+
+```powershell
+vercel login
+vercel --prod
+```
+
+The `vercel.json` build command creates `web/dist` from an explicit allowlist of
+public inputs, and `.vercelignore` keeps local caches, source data, logs, debug
+files and private documents out of the upload. After regenerating pipeline
+outputs or the dashboard snapshot, deploy again to publish the refreshed static data.
+The deployment uses Node.js 24 for its dependency-free build script.
+
 Generate the round handout PDF from the current outputs and labelled holdout:
 
 ```bash

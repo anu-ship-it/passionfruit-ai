@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102f2a" />
+    <meta
+      name="description"
+      content="A read-only operations dashboard for client intake and product issue triage."
+    />
+    <title>Passionfruit | Ops Radar</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Passionfruit Ops Radar home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>
+            <strong>passionfruit</strong>
+            <small>OPS RADAR</small>
+          </span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Dashboard sections">
+          <button class="nav-link active" data-page="overview" type="button">
+            <span class="nav-icon" aria-hidden="true">◫</span> Overview
+          </button>
+          <button class="nav-link" data-page="asks" type="button">
+            <span class="nav-icon" aria-hidden="true">↗</span> Client asks
+            <span class="nav-count" id="ask-nav-count">—</span>
+          </button>
+          <button class="nav-link" data-page="bugs" type="button">
+            <span class="nav-icon" aria-hidden="true">⌁</span> Bug triage
+            <span class="nav-count" id="issue-nav-count">—</span>
+          </button>
+          <button class="nav-link" data-page="calls" type="button">
+            <span class="nav-icon" aria-hidden="true">◷</span> Call commitments
+          </button>
+          <button class="nav-link" data-page="quality" type="button">
+            <span class="nav-icon" aria-hidden="true">◎</span> Quality &amp; cost
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>Read-only snapshot</span>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Operations</span><span class="slash">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-meta">
+            <span class="snapshot-pill"><span class="status-dot"></span> Practice data snapshot</span>
+            <span id="snapshot-date" class="snapshot-date">Loading data…</span>
+          </div>
+        </header>
+        <main id="app" class="content" aria-live="polite">
+          <div class="loading-state"><span class="loader"></span> Loading dashboard data…</div>
+        </main>
+        <footer class="footer">
+          <span>Passionfruit Ops Radar</span>
+          <span>Static, read-only dashboard · No source messages or credentials are published</span>
+        </footer>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

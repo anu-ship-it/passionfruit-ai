@@ -7,3 +7,9 @@ __pycache__/
 .venv/
 out/*_debug.csv
 out/private_founder_interview_prep.pdf
+web/dist/
+.vercel_python_packages/
+node_modules/
+
+.vercel
+.env*

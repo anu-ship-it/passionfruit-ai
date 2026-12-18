@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "node scripts/build_vercel.js",
+  "outputDirectory": "web/dist"
+}
