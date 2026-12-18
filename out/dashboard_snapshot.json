@@ -1,0 +1,87 @@
+{
+  "format_version": 1,
+  "generated_at": "2026-12-18T11:17:01.017593+00:00",
+  "evaluation_scope": "Visible practice-label holdout used during development; not a blind test.",
+  "current_review_count": 36,
+  "t3_accuracy": {
+    "ask_type": 0.9074074074074074,
+    "in_sow": 1.0,
+    "due_date": 0.9814814814814815,
+    "duplicate_of_task": 0.9074074074074074,
+    "urgent": 1.0
+  },
+  "t3_review": {
+    "flagged": 13,
+    "total": 54,
+    "flagged_error": 0.38461538461538464,
+    "unflagged_error": 0.14634146341463414,
+    "flagged_caught": 5,
+    "all_errors": 11,
+    "aligned": 54
+  },
+  "t4_accuracy": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "type_accuracy": 1.0,
+    "reports": 29,
+    "pairs": 406,
+    "aligned": 29,
+    "missing": 0,
+    "type_samples": 29,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0
+  },
+  "calls": {
+    "labelled": 5,
+    "aligned": 5,
+    "missing": 0,
+    "outside_labelled_sample": 9,
+    "owner_side": 1.0,
+    "due_date": 1.0,
+    "text_coverage": 5
+  },
+  "usage": {
+    "calls": 129,
+    "input": 182085,
+    "output": 74872,
+    "cost": 0.11836829999999997,
+    "by_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 100,
+        "input": 122306,
+        "output": 41240,
+        "cost": 0.01635459999999999
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 29,
+        "input": 59779,
+        "output": 33632,
+        "cost": 0.10201369999999997
+      }
+    },
+    "by_tag": {
+      "t3_asks": {
+        "calls": 120,
+        "input": 173662,
+        "output": 72162
+      },
+      "t3_calls": {
+        "calls": 8,
+        "input": 3966,
+        "output": 1215
+      },
+      "t4_group": {
+        "calls": 1,
+        "input": 4457,
+        "output": 1495
+      }
+    },
+    "by_run": {},
+    "latest_run_id": "",
+    "unscoped_calls": 129,
+    "unpriced": [],
+    "missing_thoughts": 29
+  }
+}

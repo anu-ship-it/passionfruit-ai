@@ -20,6 +20,7 @@ python -m eval.eval_t3
 python -m eval.eval_t3_calls
 python -m eval.eval_t4
 python -m eval.check_outputs
+python scripts/generate_dashboard_snapshot.py
 python -m src.llm             # usage and estimated cost
 ```
 
@@ -47,6 +48,20 @@ review-queue indicators, and privacy caveats. Unmatched bug reports are surfaced
 assigning guessed revenue. It reads generated CSVs from `out/`, optional local parquet caches
 from `data/`, and the local token log; it makes no model or database calls. CSV download
 buttons export the currently filtered views.
+
+The public hosted bundle contains only the required result CSVs, round brief, and an
+aggregate `out/dashboard_snapshot.json`. Raw parquet data, usage logs, debug files,
+and the private interview-prep PDF are excluded. As a result, a public deployment
+shows aggregate evaluation and usage information but does not expose per-message
+review flags or original client message/report text.
+
+For Streamlit Community Cloud, select this repository, branch `main`, and
+`src/dashboard.py` as the app file. No database or model secrets are needed for the
+published static dashboard. Regenerate its aggregate snapshot after updating outputs:
+
+```powershell
+python scripts/generate_dashboard_snapshot.py
+```
 
 Generate the round handout PDF from the current outputs and labelled holdout:
 

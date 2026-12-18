@@ -3,7 +3,6 @@
 Run with: streamlit run src/dashboard.py
 """
 import json
-import os
 
 import pandas as pd
 import streamlit as st
@@ -96,11 +95,55 @@ def percent(value) -> str:
 
 @st.cache_data(ttl=120, show_spinner=False)
 def load_evaluation_facts() -> tuple[dict, dict]:
-    from eval.eval_t3_calls import evaluate as evaluate_calls
-    from scripts.generate_brief import load_facts
+    data_inputs = (
+        "t3_intake.messages",
+        "t3_intake.call_transcripts",
+        "t4_bugs.slack_reports",
+        "train_labels.t3_message_labels",
+        "train_labels.t3_call_commitments",
+        "train_labels.t4_report_labels",
+    )
+    debug_outputs = (
+        "t3_asks_debug.csv",
+        "t4_client_matches_debug.csv",
+        "t4_issues_debug.csv",
+    )
+    if all((config.DATA / f"{name}.parquet").exists() for name in data_inputs) and all(
+        (config.OUT / name).exists() for name in debug_outputs
+    ):
+        from eval.eval_t3_calls import evaluate as evaluate_calls
+        from scripts.generate_brief import load_facts
 
-    facts = load_facts()
-    return facts, evaluate_calls("holdout")
+        facts = load_facts()
+        return facts, evaluate_calls("holdout")
+
+    snapshot = load_dashboard_snapshot()
+    if not snapshot:
+        raise FileNotFoundError(
+            "The local evaluation inputs are unavailable and "
+            "`out/dashboard_snapshot.json` is missing. Run "
+            "`python scripts/generate_dashboard_snapshot.py` before deploying."
+        )
+    facts = {
+        "t3_accuracy": (snapshot["t3_accuracy"], snapshot["t3_review"]),
+        "t4_accuracy": snapshot["t4_accuracy"],
+        "review": snapshot["current_review_count"],
+    }
+    return facts, snapshot["calls"]
+
+
+@st.cache_data(ttl=120, show_spinner=False)
+def load_dashboard_snapshot() -> dict:
+    path = config.OUT / "dashboard_snapshot.json"
+    if not path.exists():
+        return {}
+    try:
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Invalid dashboard snapshot JSON at {path}: {error}") from error
+    if not isinstance(snapshot, dict):
+        raise ValueError(f"Expected a JSON object in {path}")
+    return snapshot
 
 
 @st.cache_data(ttl=30, show_spinner=False)
@@ -263,14 +306,17 @@ def issue_drilldown(issue_id: str) -> None:
     if not linked.empty:
         with st.expander(f"Inspect its {len(linked)} source reports", expanded=False):
             report_cols = [c for c in ["report_id", "channel", "posted_at", "text"] if c in linked]
-            st.dataframe(linked[report_cols], width="stretch", hide_index=True)
+            if linked["text"].fillna("").ne("").any():
+                st.dataframe(linked[report_cols], width="stretch", hide_index=True)
+            else:
+                st.info("Raw report text is not included in this public deployment.")
 
 
 def ask_drilldown(ask) -> None:
     st.markdown(f"### {ask.client} · {ask.ask_type}")
     st.caption(f"Message {ask.msg_id} · ask {ask.ask_no} · {ask.channel or 'channel not recorded'}")
     st.markdown("**Client message**")
-    st.write(ask.text or "Original message text is unavailable in the local cache.")
+    st.write(ask.text or "Original message text is not included in this deployment.")
     st.markdown("**What the system understood**")
     st.write(ask.summary or ask.reason)
     if ask.reason and ask.summary:
@@ -291,6 +337,8 @@ def ask_drilldown(ask) -> None:
     st.info(guidance)
     if bool_col(pd.Series([getattr(ask, "needs_review", False)])).iloc[0]:
         st.warning(f"Needs human review: {ask.flags or ask.reason}")
+    elif not asks_debug_available:
+        st.caption("Per-ask review flags are not included in this public deployment.")
 
 
 def commitment_drilldown(commitment, commitment_debug: pd.DataFrame) -> None:
@@ -313,6 +361,8 @@ def commitment_drilldown(commitment, commitment_debug: pd.DataFrame) -> None:
         flags = matched.iloc[0].get("flags", "")
         if flags:
             st.warning(f"Needs human review: {flags}")
+    else:
+        st.caption("Transcript evidence is not included in this deployment.")
     st.markdown("**Recommended handling**")
     st.info(
         "Create or update the action in the delivery tracker, assign the named owner, "
@@ -321,7 +371,19 @@ def commitment_drilldown(commitment, commitment_debug: pd.DataFrame) -> None:
 
 
 asks = read_output("t3_asks.csv")
-asks_debug = read_output("t3_asks_debug.csv")
+asks_debug_available = (config.OUT / "t3_asks_debug.csv").exists()
+asks_debug = read_output("t3_asks_debug.csv", required=False)
+if not asks_debug_available:
+    asks_debug = pd.DataFrame({
+        "msg_id": asks["msg_id"],
+        "ask_no": asks["ask_no"],
+        "needs_review": False,
+        "flags": "",
+        "confidence": "",
+        "summary": "",
+        "urgent": asks["urgent"],
+        "reason": asks["reason"],
+    })
 commitments = read_output("t3_commitments.csv")
 commitments_debug = read_output("t3_commitments_debug.csv", required=False)
 issues = read_output("t4_issues.csv")
@@ -336,6 +398,11 @@ t4_clients = read_cache("t4_bugs", "clients")
 
 asks["urgent_bool"] = bool_col(asks["urgent"])
 asks_debug["review_bool"] = bool_col(asks_debug["needs_review"])
+current_review_count = (
+    int(asks_debug["review_bool"].sum())
+    if asks_debug_available
+    else int(load_dashboard_snapshot()["current_review_count"])
+)
 issues["regression_bool"] = bool_col(issues["possible_regression"])
 issues["report_count_num"] = pd.to_numeric(issues["report_count"], errors="coerce").fillna(0)
 issues["clients_num"] = pd.to_numeric(issues["clients_affected"], errors="coerce").fillna(0)
@@ -344,6 +411,8 @@ issues["mrr_num"] = pd.to_numeric(issues["mrr_affected"], errors="coerce").filln
 if not messages.empty:
     asks = asks.merge(messages[["msg_id", "client_id", "sent_at", "channel", "text"]],
                       on="msg_id", how="left")
+    if "client_id" not in asks_debug.columns:
+        asks_debug = asks_debug.merge(messages[["msg_id", "client_id"]], on="msg_id", how="left")
     asks_debug = asks_debug.merge(messages[["msg_id", "sent_at", "channel", "text"]],
                                   on="msg_id", how="left")
     asks = asks.merge(
@@ -357,12 +426,23 @@ if not messages.empty:
 else:
     asks["client"] = ""
     asks_debug["client"] = ""
+    asks["sent_at"] = ""
+    asks["channel"] = ""
+    asks["text"] = ""
+    asks_debug["sent_at"] = ""
+    asks_debug["channel"] = ""
+    asks_debug["text"] = ""
 
 if not bug_reports.empty:
     reports = reports.merge(
         bug_reports[["report_id", "channel", "posted_at", "author", "text"]],
         on="report_id", how="left",
     )
+else:
+    reports["channel"] = ""
+    reports["posted_at"] = ""
+    reports["author"] = ""
+    reports["text"] = ""
 if not client_matches_debug.empty:
     reports = reports.merge(
         client_matches_debug[["report_id", "client_ids", "flags"]].rename(
@@ -410,8 +490,8 @@ st.sidebar.caption("Refresh after rerunning the pipeline to update scorecards an
 
 if page == "Overview":
     show_hero("OPERATIONS SNAPSHOT · 01", "Turn noise into next steps.",
-              "A live view of client asks, delivery commitments, and recurring tool issues.")
-    review_count = int(asks_debug["review_bool"].sum())
+              "An operations snapshot of client asks, delivery commitments, and recurring tool issues.")
+    review_count = current_review_count
     urgent_count = int(asks["urgent_bool"].sum())
     regression_count = int(issues["regression_bool"].sum())
     mrr_total = issues["mrr_num"].max() if not issues.empty else 0
@@ -441,7 +521,10 @@ if page == "Overview":
         with st.container(border=True):
             issue_drilldown(issue_options[selected_issue])
     st.markdown('<div class="section-label">Items to look at</div>', unsafe_allow_html=True)
-    urgent_review = asks_debug[asks_debug["review_bool"] | bool_col(asks_debug["urgent"])]
+    if asks_debug_available:
+        urgent_review = asks_debug[asks_debug["review_bool"] | bool_col(asks_debug["urgent"])]
+    else:
+        urgent_review = asks[asks["urgent_bool"]]
     if not urgent_review.empty:
         cols = [c for c in ["msg_id", "client", "ask_type", "urgent", "reason"] if c in urgent_review]
         st.dataframe(urgent_review[cols].head(8), width="stretch", hide_index=True)
@@ -475,7 +558,7 @@ elif page == "Client asks":
     c1, c2, c3, c4 = st.columns(4)
     with c1: kpi("Total asks", f"{len(asks):,}")
     with c2: kpi("Urgent", f"{int(asks['urgent_bool'].sum()):,}")
-    with c3: kpi("Needs review", f"{int(asks_debug['review_bool'].sum()):,}")
+    with c3: kpi("Needs review", f"{current_review_count:,}")
     with c4: kpi("Possible duplicates", f"{int(asks['duplicate_of_task'].ne('').sum()):,}")
 
     filters = st.columns(4)
@@ -494,7 +577,12 @@ elif page == "Client asks":
     with search_col:
         ask_search = st.text_input("Search message text", placeholder="Try a client name, phrase, or deliverable")
     with review_col:
-        review_only = st.checkbox("Needs review only")
+        review_only = st.checkbox(
+            "Needs review only",
+            disabled=not asks_debug_available,
+            help="Per-ask review details are not part of the public output bundle."
+            if not asks_debug_available else None,
+        )
 
     filtered = asks.copy()
     if selected_types: filtered = filtered[filtered["ask_type"].isin(selected_types)]
@@ -537,7 +625,12 @@ elif page == "Client asks":
         st.info("Select a message using the checkbox at the far left to see its evidence, interpretation, and recommended next step.")
     st.markdown('<div class="section-label">Review queue</div>', unsafe_allow_html=True)
     review = asks_debug[asks_debug["review_bool"]]
-    if not review.empty:
+    if not asks_debug_available:
+        st.info(
+            f"{current_review_count} asks were flagged in the published evaluation snapshot, "
+            "but row-level review details are not included in this public deployment."
+        )
+    elif not review.empty:
         review_cols = [c for c in ["msg_id", "client", "ask_type", "summary", "flags",
                                    "confidence", "reason"] if c in review]
         st.dataframe(review[review_cols], width="stretch", hide_index=True)
@@ -555,6 +648,11 @@ elif page == "Bug triage":
                 f"{unattributed} of {reports['report_id'].nunique()} reports have no safe "
                 "client attribution. Their MRR is excluded; inspect them in the report explorer."
             )
+    else:
+        st.caption(
+            "Per-report attribution evidence is not included in this deployment; "
+            "issue-level client counts and MRR remain precomputed."
+        )
     regressions = issues[issues["regression_bool"]]
     cols = st.columns(4)
     with cols[0]: kpi("Real issues", f"{len(issues):,}")
@@ -644,8 +742,10 @@ elif page == "Bug triage":
                     match_flags = str(report.get("client_match_flags", "")).strip()
                     if match_flags:
                         st.caption(f"Match notes: {match_flags}")
+                else:
+                    st.caption("Per-report client attribution details are not included in this deployment.")
                 st.markdown("**Original report**")
-                st.write(report["text"])
+                st.write(report["text"] or "Raw report text is not included in this public deployment.")
                 if not linked_issue.empty:
                     info = linked_issue.iloc[0]
                     st.markdown("**Issue context and recommended response**")
@@ -695,10 +795,14 @@ elif page == "Quality & cost":
     t3_mean = sum(t3_scores.values()) / len(t3_scores) if t3_scores else 0
 
     st.warning(
-        "There is no official single take-home percentage. The 95.9% Task 3 figure below "
-        "is only the macro-average of five field accuracies on 54 visible labelled asks; "
-        "it is not overall project accuracy or hidden-set performance."
+        f"There is no official single take-home percentage. The {percent(t3_mean)} Task 3 "
+        f"figure below is the macro-average of five field accuracies on "
+        f"{holdout_review['aligned']} visible labelled asks; it is not overall project "
+        "accuracy or hidden-set performance."
     )
+    snapshot_generated = load_dashboard_snapshot().get("generated_at")
+    if snapshot_generated:
+        st.caption(f"Hosted aggregate snapshot refreshed: {snapshot_generated}")
     score_cols = st.columns(4)
     with score_cols[0]:
         kpi("Task 3 · mean field accuracy", percent(t3_mean), "5 fields · n=54 asks")
@@ -737,7 +841,7 @@ elif page == "Quality & cost":
 
     review_cols = st.columns(3)
     with review_cols[0]:
-        kpi("Current review queue", f"{int(asks_debug['review_bool'].sum()):,}",
+        kpi("Current review queue", f"{current_review_count:,}",
             f"of {len(asks):,} generated asks")
     with review_cols[1]:
         kpi("Flagged error rate", percent(holdout_review["flagged_error"]),
@@ -749,7 +853,14 @@ elif page == "Quality & cost":
 
     st.markdown('<div class="section-label">Recorded model usage</div>', unsafe_allow_html=True)
     usage_rows = load_usage_rows()
-    usage = usage_rollup(usage_rows)
+    snapshot_usage = load_dashboard_snapshot().get("usage", {})
+    usage = usage_rollup(usage_rows) if usage_rows else snapshot_usage
+    usage_available = bool(usage_rows) or bool(snapshot_usage)
+    usage_source = "local usage log" if usage_rows else "published aggregate snapshot"
+    if usage_available:
+        st.caption(f"Usage source: {usage_source}. This is historical provider usage, not live traffic.")
+    else:
+        usage = usage_rollup([])
     usage_cols = st.columns(4)
     with usage_cols[0]:
         kpi("Logged successful calls", f"{usage['calls']:,}", "Failed attempts are not logged")
@@ -761,8 +872,8 @@ elif page == "Quality & cost":
         estimate_label = "Unavailable" if usage["unpriced"] else f"${usage['cost']:.4f}"
         kpi("Configured-rate estimate", estimate_label, "Not a provider invoice")
 
-    if not usage_rows:
-        st.info("No model usage log exists yet. Run the pipeline to create token and cost records.")
+    if not usage_available:
+        st.info("No model usage log or aggregate snapshot is available.")
     else:
         usage_left, usage_right = st.columns(2)
         with usage_left:

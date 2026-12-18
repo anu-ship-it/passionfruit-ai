@@ -2,7 +2,7 @@
 .RECIPEPREFIX = >
 PY ?= python
 
-.PHONY: pull split t3 t4 eval test check cost dashboard brief private-prep all clean-cache
+.PHONY: pull split t3 t4 eval test check snapshot cost dashboard brief private-prep all clean-cache
 
 pull:        # dump all tables from the DB to data/*.parquet (needs DATABASE_URL)
 > $(PY) -m src.db
@@ -27,6 +27,9 @@ eval:        # score against train_labels (holdout by default)
 check:       # validate schemas, IDs, dates, counts, MRR and ranking in output CSVs
 > $(PY) -m eval.check_outputs
 
+snapshot:    # precompute aggregate metrics and usage for hosted dashboard builds
+> $(PY) scripts/generate_dashboard_snapshot.py
+
 cost:        # token + dollar totals from logs/llm_usage.jsonl
 > $(PY) -m src.llm
 
@@ -42,4 +45,4 @@ private-prep: # generate a candid, private founder interview preparation PDF
 clean-cache: # run this before a run you want to cost (cache hits are free and unlogged)
 > rm -rf cache logs/llm_usage.jsonl
 
-all: pull split t3 t4 eval cost
+all: pull split t3 t4 eval snapshot cost
