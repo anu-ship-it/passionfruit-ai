@@ -83,6 +83,22 @@ files and private documents out of the upload. After regenerating pipeline
 outputs or the dashboard snapshot, deploy again to publish the refreshed static data.
 The deployment uses Node.js 24 for its dependency-free build script.
 
+## Dashboard screenshots
+
+These screenshots show the [live read-only dashboard](https://passionfruit-ai-ops.vercel.app/).
+
+| Overview | Client asks |
+|---|---|
+| ![Dashboard overview](docs/screenshots/overview.png) | ![Client asks queue](docs/screenshots/client-asks.png) |
+
+| Quality & cost | Call commitments |
+|---|---|
+| ![Quality and cost metrics](docs/screenshots/quality-cost.png) | ![Call commitments tracker](docs/screenshots/call-commitments.png) |
+
+### Bug triage
+
+![Ranked bug triage queue](docs/screenshots/bug-triage.png)
+
 Generate the round handout PDF from the current outputs and labelled holdout:
 
 ```bash

@@ -16,6 +16,7 @@ Makefile
 NOTE.md
 README.md
 requirements.txt
+docs/screenshots/
 scripts/generate_brief.py
 scripts/generate_dashboard_snapshot.py
 scripts/generate_interview_prep.py
