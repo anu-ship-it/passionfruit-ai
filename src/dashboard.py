@@ -319,30 +319,47 @@ def issue_drilldown(issue_id: str) -> None:
 
 
 def ask_drilldown(ask) -> None:
-    st.markdown(f"### {ask.client} · {ask.ask_type}")
-    st.caption(f"Message {ask.msg_id} · ask {ask.ask_no} · {ask.channel or 'channel not recorded'}")
+    def value(name, default=""):
+        result = ask.get(name, default)
+        return default if pd.isna(result) else result
+
+    client = value("client", "Client") or "Client"
+    ask_type = value("ask_type", "needs review")
+    msg_id = value("msg_id", "unknown")
+    ask_no = value("ask_no", "unknown")
+    channel = value("channel") or "channel not recorded"
+    text = value("text") or "Original message text is not included in this deployment."
+    summary = value("summary")
+    reason = value("reason")
+    in_sow = value("in_sow")
+    due_date = value("due_date")
+    urgent = value("urgent", False)
+    duplicate = value("duplicate_of_task")
+
+    st.markdown(f"### {client} · {ask_type}")
+    st.caption(f"Message {msg_id} · ask {ask_no} · {channel}")
     st.markdown("**Client message**")
-    st.write(ask.text or "Original message text is not included in this deployment.")
+    st.write(text)
     st.markdown("**What the system understood**")
-    st.write(ask.summary or ask.reason)
-    if ask.reason and ask.summary:
-        st.caption(f"Classification rationale: {ask.reason}")
+    st.write(summary or reason or "No additional interpretation is available.")
+    if reason and summary:
+        st.caption(f"Classification rationale: {reason}")
     details = st.columns(4)
-    with details[0]: st.metric("SOW", ask.in_sow or "Review")
-    with details[1]: st.metric("Due date", ask.due_date or "Not specified")
-    with details[2]: st.metric("Urgent", "Yes" if bool_col(pd.Series([ask.urgent])).iloc[0] else "No")
-    with details[3]: st.metric("Existing task", ask.duplicate_of_task or "Not detected")
+    with details[0]: st.metric("SOW", in_sow or "Review")
+    with details[1]: st.metric("Due date", due_date or "Not specified")
+    with details[2]: st.metric("Urgent", "Yes" if bool_col(pd.Series([urgent])).iloc[0] else "No")
+    with details[3]: st.metric("Existing task", duplicate or "Not detected")
     st.markdown("**Recommended handling**")
-    guidance = ASK_PLAYBOOK.get(ask.ask_type, "Confirm the client's intended outcome and route to an accountable owner.")
-    if ask.in_sow == "out":
+    guidance = ASK_PLAYBOOK.get(ask_type, "Confirm the client's intended outcome and route to an accountable owner.")
+    if in_sow == "out":
         guidance += " This request is marked out of SOW: obtain approval/estimate before committing delivery."
-    elif ask.in_sow == "":
+    elif in_sow == "":
         guidance += " SOW match is unresolved: verify scope before promising delivery."
-    if ask.duplicate_of_task:
-        guidance += f" Update or link existing task {ask.duplicate_of_task} instead of opening a duplicate."
+    if duplicate:
+        guidance += f" Update or link existing task {duplicate} instead of opening a duplicate."
     st.info(guidance)
-    if bool_col(pd.Series([getattr(ask, "needs_review", False)])).iloc[0]:
-        st.warning(f"Needs human review: {ask.flags or ask.reason}")
+    if bool_col(pd.Series([value("needs_review", False)])).iloc[0]:
+        st.warning(f"Needs human review: {value('flags') or reason or 'Review the source message.'}")
     elif not asks_debug_available:
         st.caption("Per-ask review flags are not included in this public deployment.")
 
