@@ -1,0 +1,224 @@
+msg_id,ask_no,ask_type,in_sow,due_date,duplicate_of_task,urgent,reason
+m195,1,new_work_request,out,,,False,Client asks for a new deliverable (Reddit post) not present in the SOW.
+m163,1,new_work_request,in,,,False,"Client asks to post on Reddit, which is included in the SOW."
+m131,1,new_work_request,out,,,False,Client asks for a new deliverable not listed in the SOW.
+m099,1,new_work_request,out,,,False,Client asks for a new deliverable not listed in the SOW.
+m067,1,new_work_request,in,,,False,"Client asks to post on Reddit, which is in the SOW."
+m035,1,new_work_request,out,,,False,Client asks for a new deliverable not listed in the SOW.
+m003,1,new_work_request,out,,,False,Client asks for a new deliverable not listed in the SOW.
+m198,1,cancel_pause,n/a,,,True,Polite cancellation/cutback threat while reviewing vendors and questioning spend.
+m166,1,cancel_pause,n/a,,,True,Polite cancellation/cutback threat while reviewing vendors and questioning spend.
+m134,1,cancel_pause,n/a,,,True,Polite cancellation/cutback threat while reviewing vendors and questioning spend.
+m102,1,cancel_pause,n/a,,,True,NEEDS REVIEW [date:unparsed] Polite cancellation threat questioning SEO spend value and vendor review.
+m070,1,cancel_pause,n/a,,,True,NEEDS REVIEW [date:unparsed] Polite cancellation threat questioning SEO spend value and vendor review.
+m038,1,cancel_pause,n/a,,,True,NEEDS REVIEW [date:unparsed] Polite cancellation threat questioning SEO spend value and vendor review.
+m006,1,cancel_pause,n/a,,,True,NEEDS REVIEW [date:unparsed] Polite cancellation threat questioning SEO spend value and vendor review.
+m169,1,fyi_thanks,n/a,2026-12-19,,False,Providing information on when they will share brand assets after a call.
+m137,1,fyi_thanks,n/a,2026-12-19,,False,Providing information on when they will share brand assets after a call.
+m105,1,fyi_thanks,n/a,2026-12-19,,False,Providing information on when they will share brand assets after a call.
+m073,1,fyi_thanks,n/a,2026-12-19,,False,Providing information on when they will share brand assets after a call.
+m041,1,fyi_thanks,n/a,2026-12-19,,False,Providing information on when they will share brand assets after a call.
+m009,1,fyi_thanks,n/a,2026-12-19,,False,Providing information on when they will share brand assets after a call.
+m172,1,report_request,out,,,False,Client is explicitly asking for a report not listed in SOW.
+m140,1,report_request,out,,,False,Client is explicitly asking for a report not listed in SOW.
+m108,1,report_request,out,,,False,Client is explicitly asking for a report not listed in SOW.
+m076,1,report_request,out,,,False,Client is explicitly asking for a report not listed in SOW.
+m044,1,report_request,out,,,False,Client is explicitly asking for a report not listed in SOW.
+m012,1,report_request,out,,,False,Client is explicitly asking for a report not listed in SOW.
+m175,1,delivery_request,out,,,False,Asking to send an existing deliverable/list.
+m175,2,content_change_request,in,,,False,Edit to an existing meta title covered by SOW.
+m175,3,scheduling,n/a,2026-12-22,,False,Setting up a meeting date.
+m143,1,delivery_request,out,,,False,Asking to send an existing deliverable/list.
+m143,2,content_change_request,in,,,False,Edit to an existing meta title covered by SOW.
+m143,3,scheduling,n/a,2026-12-22,,False,Setting up a meeting date.
+m111,1,delivery_request,out,,,False,Asking to send an existing deliverable/list.
+m111,2,content_change_request,in,,,False,Edit to an existing meta title covered by SOW.
+m111,3,scheduling,n/a,2026-12-22,,False,Setting up a meeting date.
+m079,1,delivery_request,out,,,False,Asking to send an existing deliverable/list.
+m079,2,content_change_request,in,,,False,Edit to an existing meta title covered by SOW.
+m079,3,scheduling,n/a,2026-12-22,,False,Setting up a meeting date.
+m047,1,delivery_request,out,,,False,Client is asking for an existing asset (keyword list) to be shared.
+m047,2,content_change_request,in,,,False,Request to edit existing meta title falls under content_change_request and matches SOW.
+m047,3,scheduling,n/a,2026-12-22,,False,Explicit request to set up a meeting.
+m015,1,delivery_request,out,,,False,Client is asking for an existing asset (keyword list) to be shared.
+m015,2,content_change_request,in,,,False,Request to edit existing meta title falls under content_change_request and matches SOW.
+m015,3,scheduling,n/a,2026-12-22,,False,Explicit request to set up a meeting.
+m178,1,broken_link_bug,n/a,,T-P03-01,False,Explicitly mentions a broken link matching an open task.
+m178,2,report_request,in,,,False,Inquiring about the monthly report falls under report_request.
+m146,1,broken_link_bug,n/a,,T-P11-01,False,Explicitly mentions a broken link matching an open task.
+m146,2,report_request,in,,,False,Inquiring about the monthly report falls under report_request.
+m114,1,broken_link_bug,n/a,,T-P07-01,False,Explicitly mentions a broken link matching an open task.
+m114,2,report_request,in,,,False,Inquiring about the monthly report falls under report_request.
+m082,1,broken_link_bug,n/a,,T-P03-01,False,Explicitly mentions a broken link matching an open task.
+m082,2,report_request,in,,,False,Inquiring about the monthly report falls under report_request.
+m050,1,broken_link_bug,n/a,,T-P11-01,False,Explicitly mentions a broken link matching an open task.
+m050,2,report_request,in,,,False,Inquiring about the monthly report falls under report_request.
+m018,1,broken_link_bug,n/a,,T-P07-01,False,Explicitly mentions a broken link matching an open task.
+m018,2,report_request,in,,,False,Inquiring about the monthly report falls under report_request.
+m181,1,renewal_commercial,n/a,,,False,NEEDS REVIEW [date:unparsed] Direct request to discuss contract renewal terms.
+m149,1,renewal_commercial,n/a,,,False,NEEDS REVIEW [date:unparsed] Direct request to discuss contract renewal terms.
+m117,1,renewal_commercial,n/a,,,False,NEEDS REVIEW [date:unparsed] Client explicitly wants to discuss renewal terms before the contract ends.
+m085,1,renewal_commercial,n/a,,,False,NEEDS REVIEW [date:unparsed] Client explicitly wants to discuss renewal terms before the contract ends.
+m053,1,renewal_commercial,n/a,,,False,NEEDS REVIEW [date:unparsed] Client explicitly wants to discuss renewal terms before the contract ends.
+m021,1,renewal_commercial,n/a,,,False,NEEDS REVIEW [date:unparsed] Client explicitly wants to discuss renewal terms before the contract ends.
+m184,1,fyi_thanks,n/a,,,False,Client expressing positive feedback and appreciation with no action required.
+m152,1,fyi_thanks,n/a,,,False,Client expressing positive feedback and appreciation with no action required.
+m120,1,fyi_thanks,n/a,,,False,Client expressing positive feedback and appreciation with no action required.
+m088,1,fyi_thanks,n/a,,,False,Client expressing positive feedback and appreciation with no action required.
+m056,1,fyi_thanks,n/a,,,False,Client expressing positive feedback and appreciation with no action required.
+m024,1,fyi_thanks,n/a,,,False,Client expressing positive feedback and appreciation with no action required.
+m187,1,renewal_commercial,n/a,,,False,Client is asking about billing/scope coverage for the audit.
+m155,1,renewal_commercial,n/a,,,False,Client is asking about billing/scope coverage for the audit.
+m123,1,renewal_commercial,n/a,,,False,Client is asking about billing/scope coverage for the audit.
+m091,1,renewal_commercial,n/a,,,False,Client is asking about billing/scope coverage for the audit.
+m059,1,renewal_commercial,n/a,,,False,Client is asking about billing/scope coverage for the audit.
+m027,1,renewal_commercial,n/a,,,False,Client is asking about billing/scope coverage for the audit.
+m190,1,task_relevance_complaint,n/a,,,False,Client is questioning the relevance of work on a page that is being deleted.
+m158,1,task_relevance_complaint,n/a,,,False,Client is questioning the relevance of work on a page that is being deleted.
+m126,1,task_relevance_complaint,n/a,,,False,Client is questioning the relevance of work on a page that is being deleted.
+m094,1,task_relevance_complaint,n/a,,,False,Client is questioning the relevance of work on a page that is being deleted.
+m062,1,task_relevance_complaint,n/a,,,False,"Client is questioning why work is being done on a page that is being deleted, which is a task relevance complaint."
+m030,1,task_relevance_complaint,n/a,,,False,"Client is questioning why work is being done on a page that is being deleted, which is a task relevance complaint."
+m193,1,new_work_request,out,,,False,"NEEDS REVIEW [date:unparsed] Google Ads is not in the SOW list, and asking to start it is a new work request."
+m161,1,new_work_request,out,,,False,"NEEDS REVIEW [date:unparsed] Google Ads is not in the SOW list, and asking to start it is a new work request."
+m129,1,new_work_request,out,,,False,"NEEDS REVIEW [date:unparsed] Google Ads is not in the SOW list, and asking to start it is a new work request."
+m097,1,new_work_request,out,,,False,"NEEDS REVIEW [date:unparsed] Google Ads is not in the SOW list, and asking to start it is a new work request."
+m065,1,new_work_request,out,,,False,"NEEDS REVIEW [date:unparsed] Google Ads is not in the SOW list, and asking to start it is a new work request."
+m033,1,new_work_request,out,,,False,"NEEDS REVIEW [date:unparsed] Google Ads is not in the SOW list, and asking to start it is a new work request."
+m001,1,new_work_request,out,,,False,"NEEDS REVIEW [date:unparsed] Google Ads is not in the SOW list, and asking to start it is a new work request."
+m196,1,approval_given,n/a,,,False,"Client explicitly says 'Ok go ahead with...', which constitutes an approval."
+m164,1,approval_given,n/a,,,False,"Client says 'Ok go ahead', which is a clear approval of a draft or plan."
+m132,1,approval_given,n/a,,,False,"Client says 'Ok go ahead', which is a clear approval of a draft or plan."
+m100,1,approval_given,n/a,,,False,"Client says 'Ok go ahead', which is a clear approval of a draft or plan."
+m068,1,approval_given,n/a,,,False,"Client says 'Ok go ahead', which is a clear approval of a draft or plan."
+m036,1,approval_given,n/a,,,False,"Client says 'Ok go ahead', which is a clear approval of a draft or plan."
+m004,1,approval_given,n/a,,,False,"Client says 'Ok go ahead', which is a clear approval of a draft or plan."
+m199,1,new_work_request,out,,,False,Client asks for extra deliverables outside normal scope.
+m167,1,new_work_request,out,,,False,Client asks for extra deliverables outside normal scope.
+m135,1,new_work_request,out,,,False,Client asks for extra deliverables outside normal scope.
+m103,1,new_work_request,out,,,False,Client asks for extra deliverables outside normal scope.
+m071,1,new_work_request,out,,,False,NEEDS REVIEW [date:unparsed] Asking for additional deliverables not included in baseline scope.
+m039,1,new_work_request,out,,,False,NEEDS REVIEW [date:unparsed] Asking for additional deliverables not included in baseline scope.
+m007,1,new_work_request,out,,,False,NEEDS REVIEW [date:unparsed] Asking for additional deliverables not included in baseline scope.
+m170,1,content_quality_complaint,n/a,,,False,Client complaining about the quality of delivered content.
+m138,1,content_quality_complaint,n/a,,,False,Client complaining about the quality of delivered content.
+m106,1,content_quality_complaint,n/a,,,False,Client complaining about the quality of delivered content.
+m074,1,content_quality_complaint,n/a,,,False,Client complaining about the quality of delivered content.
+m042,1,content_quality_complaint,n/a,,,False,Client complaining about the quality of delivered content.
+m010,1,content_quality_complaint,n/a,,,False,Client complaining about the quality of delivered content.
+m173,1,performance_question,n/a,,,False,Questioning discrepancies in reporting metrics.
+m141,1,fyi_thanks,n/a,,,False,Client says thanks for the report delivery.
+m141,2,performance_question,n/a,,,False,Client is questioning discrepancy in reported metrics vs Shopify.
+m109,1,fyi_thanks,n/a,,,False,Client says thanks for the report delivery.
+m109,2,performance_question,n/a,,,False,Client is questioning discrepancy in reported metrics vs Shopify.
+m077,1,fyi_thanks,n/a,,,False,Client says thanks for the report delivery.
+m077,2,performance_question,n/a,,,False,Client is questioning discrepancy in reported metrics vs Shopify.
+m045,1,fyi_thanks,n/a,,,False,Client says thanks for the report delivery.
+m045,2,performance_question,n/a,,,False,Client is questioning discrepancy in reported metrics vs Shopify.
+m013,1,fyi_thanks,n/a,,,False,Client says thanks for the report delivery.
+m013,2,performance_question,n/a,,,False,Client is questioning discrepancy in reported metrics vs Shopify.
+m176,1,client_instruction,n/a,,,False,Standing preference/instruction regarding blog content.
+m144,1,client_instruction,n/a,,,False,Standing preference/instruction regarding blog content.
+m112,1,client_instruction,n/a,,,False,Standing preference/instruction regarding blog content.
+m080,1,client_instruction,n/a,,,False,Standing preference/instruction regarding blog content.
+m048,1,client_instruction,n/a,,,False,Standing preference/instruction regarding blog content.
+m016,1,client_instruction,n/a,,,False,Clear standing instruction regarding blog content formatting.
+m179,1,broken_link_bug,n/a,,,False,Client reports a newly discovered broken link needing repair.
+m147,1,broken_link_bug,n/a,,,False,Client reports a broken link on a specific product page.
+m115,1,broken_link_bug,n/a,,,False,Client reports a broken link on a product page.
+m083,1,broken_link_bug,n/a,,,False,Client reports a broken link on a specific product page.
+m051,1,broken_link_bug,n/a,,,False,Client reports a broken link on a product page.
+m019,1,broken_link_bug,n/a,,,False,Client reports a broken link on a specific product page.
+m182,1,access_tracking,n/a,,,False,Request for credentials/access management.
+m150,1,access_tracking,n/a,,,False,Request for credentials/access management.
+m118,1,access_tracking,n/a,,,False,Request for credentials/access management.
+m086,1,access_tracking,n/a,,,False,Client explicitly requests platform access for a new team member.
+m054,1,access_tracking,n/a,,,False,Client explicitly requests platform access for a new team member.
+m022,1,access_tracking,n/a,,,False,Client explicitly requests platform access for a new team member.
+m185,1,fyi_thanks,n/a,,,False,"NEEDS REVIEW [date:vague] Starts with FYI, sharing informational update on future launch without direct action required."
+m153,1,fyi_thanks,n/a,,,False,"NEEDS REVIEW [date:vague] Starts with FYI, sharing informational update on future launch without direct action required."
+m121,1,fyi_thanks,n/a,,,False,"NEEDS REVIEW [date:vague] Starts with FYI, sharing informational update on future launch without direct action required."
+m089,1,fyi_thanks,n/a,,,False,"NEEDS REVIEW [date:vague] Starts with FYI, sharing informational update on future launch without direct action required."
+m057,1,fyi_thanks,n/a,,,False,"NEEDS REVIEW [date:vague] Starts with FYI, sharing informational update on future launch without direct action required."
+m025,1,fyi_thanks,n/a,,,False,"NEEDS REVIEW [date:vague] Starts with FYI, sharing informational update on future launch without direct action required."
+m188,1,broken_link_bug,n/a,,T-P05-01,False,Client points out a broken link/404 error matching an existing open task.
+m156,1,broken_link_bug,n/a,,T-P01-01,False,Direct report of a 404 broken link matching an existing task.
+m124,1,broken_link_bug,n/a,,T-P09-01,False,Direct report of a 404 broken link matching an existing task.
+m092,1,broken_link_bug,n/a,,T-P05-01,False,Direct report of a 404 broken link matching an existing task.
+m060,1,broken_link_bug,n/a,,T-P01-01,False,Direct report of a 404 broken link matching an existing task.
+m028,1,broken_link_bug,n/a,,T-P09-01,False,Direct report of a 404 broken link matching an existing task.
+m191,1,scheduling,n/a,2026-12-17,,False,Client is asking to move a meeting time.
+m159,1,scheduling,n/a,2026-12-17,,False,Client is asking to move a meeting time.
+m127,1,scheduling,n/a,2026-12-17,,False,Client is asking to move a meeting time.
+m095,1,scheduling,n/a,2026-12-17,,False,Client is asking to move a meeting time.
+m063,1,scheduling,n/a,2026-12-17,,False,Client is asking to move a meeting time.
+m031,1,scheduling,n/a,2026-12-17,,False,Client explicitly asks to move a meeting time.
+m194,1,fyi_thanks,n/a,,,False,Simple expression of gratitude with no action needed.
+m162,1,fyi_thanks,n/a,,,False,Simple expression of gratitude with no action needed.
+m130,1,fyi_thanks,n/a,,,False,Simple expression of gratitude with no action needed.
+m098,1,fyi_thanks,n/a,,,False,Simple expression of gratitude with no action needed.
+m066,1,fyi_thanks,n/a,,,False,Simple expression of gratitude with no action needed.
+m034,1,fyi_thanks,n/a,,,False,Simple expression of gratitude with no action needed.
+m002,1,fyi_thanks,n/a,,,False,Simple expression of gratitude with no action needed.
+m197,1,status_question,n/a,,,False,Client is asking where the tech audit stands.
+m165,1,status_question,n/a,,,False,Client is asking where the tech audit stands.
+m133,1,status_question,n/a,,,False,Client is asking about the progress of the tech audit.
+m101,1,status_question,n/a,,,False,Client is asking about the progress of the tech audit.
+m069,1,status_question,n/a,,,False,Client is asking about the progress of the tech audit.
+m037,1,status_question,n/a,,,False,Client is asking about the progress of the tech audit.
+m005,1,status_question,n/a,,,False,Client is asking about the progress of the tech audit.
+m200,1,service_complaint,n/a,,,False,Client is expressing dissatisfaction regarding slow response times.
+m168,1,service_complaint,n/a,,,False,Client is expressing dissatisfaction regarding slow response times.
+m136,1,service_complaint,n/a,,,False,Client is expressing dissatisfaction regarding slow response times.
+m104,1,service_complaint,n/a,,,False,Client is expressing dissatisfaction regarding slow response times.
+m072,1,service_complaint,n/a,,,False,Client is expressing dissatisfaction regarding slow response times.
+m040,1,service_complaint,n/a,,,False,Client explicitly complains about slow response time and waiting 4 days for a reply.
+m008,1,service_complaint,n/a,,,False,Client explicitly complains about slow response time and waiting 4 days for a reply.
+m171,1,access_tracking,n/a,,,False,Client is asking to check GA4 tracking since conversions are not showing.
+m139,1,access_tracking,n/a,,,False,Client is asking to check GA4 tracking since conversions are not showing.
+m107,1,access_tracking,n/a,,,False,Client is asking to check GA4 tracking since conversions are not showing.
+m075,1,access_tracking,n/a,,,False,Client is asking to check GA4 tracking since conversions are not showing.
+m043,1,access_tracking,n/a,,,False,Client is asking to check GA4 tracking since conversions are not showing.
+m011,1,access_tracking,n/a,,,False,Client is asking to check GA4 tracking since conversions are not showing.
+m174,1,approval_given,n/a,,,False,Client explicitly approves the blog drafts and gives the go ahead to publish.
+m142,1,approval_given,n/a,,,False,Client explicitly approves the blog drafts and gives the go ahead to publish.
+m110,1,approval_given,n/a,,T-P11-03,False,NEEDS REVIEW [weak_dup_match] Client explicitly approves blog drafts and instructs to go ahead and publish.
+m078,1,approval_given,n/a,,T-P07-03,False,NEEDS REVIEW [weak_dup_match] Client explicitly approves blog drafts and instructs to go ahead and publish.
+m046,1,approval_given,n/a,,T-P03-03,False,NEEDS REVIEW [weak_dup_match] Client explicitly approves blog drafts and instructs to go ahead and publish.
+m014,1,approval_given,n/a,,T-P11-03,False,NEEDS REVIEW [weak_dup_match] Client explicitly approves blog drafts and instructs to go ahead and publish.
+m177,1,delivery_request,in,2026-12-15,T-P10-03,False,NEEDS REVIEW [weak_dup_match] Client asks for a specific deliverable (sale blog) to be published/sent by a deadline.
+m145,1,delivery_request,in,2026-12-15,T-P06-03,False,NEEDS REVIEW [weak_dup_match] Client asks for a specific deliverable (sale blog) to be published/sent by a deadline.
+m113,1,delivery_request,in,2026-12-15,T-P02-03,False,NEEDS REVIEW [weak_dup_match] Client asks for a specific deliverable (sale blog) to be published/sent by a deadline.
+m081,1,delivery_request,in,2026-12-15,T-P10-03,False,NEEDS REVIEW [weak_dup_match] Client asks for a specific deliverable (sale blog) to be published/sent by a deadline.
+m049,1,delivery_request,in,2026-12-15,T-P06-03,False,NEEDS REVIEW [weak_dup_match] Client asks for a specific deliverable (sale blog) to be published/sent by a deadline.
+m017,1,delivery_request,in,2026-12-15,T-P02-03,False,NEEDS REVIEW [weak_dup_match] Client asks for a specific deliverable (sale blog) to be published/sent by a deadline.
+m180,1,billing,n/a,,,False,Direct request for an invoice falls squarely under billing.
+m148,1,billing,n/a,,,False,Direct request for an invoice falls squarely under billing.
+m116,1,billing,n/a,,,False,Direct request for an invoice falls squarely under billing.
+m084,1,billing,n/a,,,False,Direct request for an invoice falls squarely under billing.
+m052,1,billing,n/a,,,False,Direct request for an invoice falls squarely under billing.
+m020,1,billing,n/a,,,False,Direct request for an invoice falls squarely under billing.
+m183,1,performance_question,n/a,,,False,"Client is asking about traffic results and metric movement, fitting performance_question."
+m151,1,performance_question,n/a,,,False,"Client is asking about traffic results and metric movement, fitting performance_question."
+m119,1,performance_question,n/a,,,False,"Client is asking about traffic results and metric movement, fitting performance_question."
+m087,1,performance_question,n/a,,,False,"Client is asking about traffic results and metric movement, fitting performance_question."
+m055,1,performance_question,n/a,,,False,Client is asking about results and traffic metrics.
+m023,1,performance_question,n/a,,,False,Client is asking about results and traffic metrics.
+m186,1,status_question,n/a,2026-12-17,,False,Asking about the timeline for meta descriptions update ahead of a sale.
+m154,1,status_question,n/a,2026-12-17,,False,Asking about the timeline for meta descriptions update ahead of a sale.
+m122,1,status_question,n/a,2026-12-17,,False,Asking about the timeline for meta descriptions update ahead of a sale.
+m090,1,status_question,n/a,2026-12-17,,False,Asking about the timeline for meta descriptions update ahead of a sale.
+m058,1,status_question,n/a,2026-12-17,,False,Asking about the timeline for meta descriptions update ahead of a sale.
+m026,1,status_question,n/a,2026-12-17,,False,Asking about the timeline for meta descriptions update ahead of a sale.
+m189,1,cancel_pause,n/a,2027-01-05,,True,Client explicitly requests to pause services until a specific date.
+m157,1,cancel_pause,n/a,2027-01-05,,True,Client explicitly requests to pause services until a specific date.
+m125,1,cancel_pause,n/a,2027-01-05,,True,Explicit instruction to pause services temporarily.
+m093,1,cancel_pause,n/a,2027-01-05,,True,Explicit instruction to pause services temporarily.
+m061,1,cancel_pause,n/a,2027-01-05,,True,Explicit instruction to pause services temporarily.
+m029,1,cancel_pause,n/a,2027-01-05,,True,Explicit instruction to pause services temporarily.
+m192,1,report_request,in,2026-12-19,,False,Client explicitly requests the monthly report deliverable before a specific date.
+m160,1,report_request,in,2026-12-19,,False,Client explicitly requests the monthly report deliverable before a specific date.
+m128,1,report_request,in,2026-12-19,,False,Client explicitly requests the monthly report deliverable before a specific date.
+m096,1,report_request,in,2026-12-19,,False,Client explicitly requests the monthly report deliverable before a specific date.
+m064,1,report_request,in,2026-12-19,,False,Client explicitly requests the monthly report deliverable before a specific date.
+m032,1,report_request,in,2026-12-19,,False,Client explicitly requests the monthly report deliverable before a specific date.

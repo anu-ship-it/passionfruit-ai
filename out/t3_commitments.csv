@@ -1,0 +1,15 @@
+call_id,commitment_no,owner_side,commitment,due_date
+call01,1,agency,Send the report in a deck format,2026-12-10
+call01,2,agency,Fix the hero product page title saying 2025,2026-12-08
+call01,3,client,Send the new pricing sheet,2026-12-12
+call02,1,agency,Correct the blog shoe size chart and republish,2026-12-10
+call02,2,agency,Check with the team regarding Reddit pricing and come back,
+call03,1,agency,Hold the audit fixes and pick them up on January 5,2027-01-05
+call03,2,client,Give developer access to Shopify before leaving on the 15th,2026-12-15
+call04,1,agency,Send a written root cause analysis,2026-12-11
+call04,2,agency,Loop in the Head of Delivery,
+call05,1,agency,Add recipes to the two drafts and resend them,2026-12-14
+call06,1,agency,Remove teeth whitening from the content plan,
+call07,1,agency,Add FAQs to the best sellers page,2026-12-16
+call07,2,agency,Resend the invite for the reporting dashboard login,
+call07,3,client,Send the new product photos,2026-12-16

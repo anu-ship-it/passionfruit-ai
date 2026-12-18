@@ -1,0 +1,15 @@
+issue_id,issue_title,issue_type,report_count,clients_affected,mrr_affected,fix_id,possible_regression
+ISS-01,Site scraper / crawl fails,bug,8,6,34800.0,,False
+ISS-02,Generic or wrong FAQs,quality_miss,7,5,34000.0,,False
+ISS-03,Ask Oz hangs / not responding,bug,8,5,26000.0,,False
+ISS-04,Actions panel shows previous workspace tasks,bug,8,6,22500.0,F1,True
+ISS-05,API limit / credits exhausted,ops_alert,8,4,22000.0,,False
+ISS-06,Blog stuck on Being written,bug,10,8,21000.0,,False
+ISS-07,CSV export has wrong dates,bug,7,5,18500.0,F4,True
+ISS-08,GSC data shows zero clicks / not syncing,bug,7,5,17500.0,,False
+ISS-09,Duplicate blog topics,quality_miss,8,6,17000.0,,False
+ISS-10,Done tasks reappear as pending,bug,7,5,9500.0,F2,True
+ISS-11,Alert when a featured snippet is lost,feature_request,5,3,9500.0,,False
+ISS-12,Brand kit moved to Context Manager,training_gap,7,4,8500.0,,False
+ISS-13,Multiple POCs per client,feature_request,5,4,8500.0,,False
+ISS-14,Download filtered data,feature_request,7,4,5500.0,F3,True

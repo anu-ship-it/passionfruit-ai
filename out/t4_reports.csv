@@ -1,0 +1,103 @@
+report_id,issue_id,issue_title,issue_type
+r099,ISS-01,Site scraper / crawl fails,bug
+r058,ISS-01,Site scraper / crawl fails,bug
+r017,ISS-01,Site scraper / crawl fails,bug
+r077,ISS-01,Site scraper / crawl fails,bug
+r036,ISS-01,Site scraper / crawl fails,bug
+r096,ISS-01,Site scraper / crawl fails,bug
+r055,ISS-01,Site scraper / crawl fails,bug
+r014,ISS-01,Site scraper / crawl fails,bug
+r084,ISS-02,Generic or wrong FAQs,quality_miss
+r043,ISS-02,Generic or wrong FAQs,quality_miss
+r002,ISS-02,Generic or wrong FAQs,quality_miss
+r062,ISS-02,Generic or wrong FAQs,quality_miss
+r021,ISS-02,Generic or wrong FAQs,quality_miss
+r081,ISS-02,Generic or wrong FAQs,quality_miss
+r040,ISS-02,Generic or wrong FAQs,quality_miss
+r076,ISS-03,Ask Oz hangs / not responding,bug
+r035,ISS-03,Ask Oz hangs / not responding,bug
+r095,ISS-03,Ask Oz hangs / not responding,bug
+r054,ISS-03,Ask Oz hangs / not responding,bug
+r013,ISS-03,Ask Oz hangs / not responding,bug
+r073,ISS-03,Ask Oz hangs / not responding,bug
+r032,ISS-03,Ask Oz hangs / not responding,bug
+r101,ISS-03,Ask Oz hangs / not responding,bug
+r092,ISS-04,Actions panel shows previous workspace tasks,bug
+r051,ISS-04,Actions panel shows previous workspace tasks,bug
+r010,ISS-04,Actions panel shows previous workspace tasks,bug
+r070,ISS-04,Actions panel shows previous workspace tasks,bug
+r029,ISS-04,Actions panel shows previous workspace tasks,bug
+r089,ISS-04,Actions panel shows previous workspace tasks,bug
+r048,ISS-04,Actions panel shows previous workspace tasks,bug
+r007,ISS-04,Actions panel shows previous workspace tasks,bug
+r091,ISS-05,API limit / credits exhausted,ops_alert
+r050,ISS-05,API limit / credits exhausted,ops_alert
+r009,ISS-05,API limit / credits exhausted,ops_alert
+r069,ISS-05,API limit / credits exhausted,ops_alert
+r028,ISS-05,API limit / credits exhausted,ops_alert
+r088,ISS-05,API limit / credits exhausted,ops_alert
+r047,ISS-05,API limit / credits exhausted,ops_alert
+r006,ISS-05,API limit / credits exhausted,ops_alert
+r082,ISS-06,Blog stuck on Being written,bug
+r041,ISS-06,Blog stuck on Being written,bug
+r060,ISS-06,Blog stuck on Being written,bug
+r019,ISS-06,Blog stuck on Being written,bug
+r079,ISS-06,Blog stuck on Being written,bug
+r038,ISS-06,Blog stuck on Being written,bug
+r098,ISS-06,Blog stuck on Being written,bug
+r057,ISS-06,Blog stuck on Being written,bug
+r016,ISS-06,Blog stuck on Being written,bug
+r101,ISS-06,Blog stuck on Being written,bug
+r066,ISS-07,CSV export has wrong dates,bug
+r025,ISS-07,CSV export has wrong dates,bug
+r085,ISS-07,CSV export has wrong dates,bug
+r044,ISS-07,CSV export has wrong dates,bug
+r003,ISS-07,CSV export has wrong dates,bug
+r063,ISS-07,CSV export has wrong dates,bug
+r022,ISS-07,CSV export has wrong dates,bug
+r083,ISS-08,GSC data shows zero clicks / not syncing,bug
+r042,ISS-08,GSC data shows zero clicks / not syncing,bug
+r001,ISS-08,GSC data shows zero clicks / not syncing,bug
+r061,ISS-08,GSC data shows zero clicks / not syncing,bug
+r020,ISS-08,GSC data shows zero clicks / not syncing,bug
+r080,ISS-08,GSC data shows zero clicks / not syncing,bug
+r039,ISS-08,GSC data shows zero clicks / not syncing,bug
+r100,ISS-09,Duplicate blog topics,quality_miss
+r059,ISS-09,Duplicate blog topics,quality_miss
+r018,ISS-09,Duplicate blog topics,quality_miss
+r078,ISS-09,Duplicate blog topics,quality_miss
+r037,ISS-09,Duplicate blog topics,quality_miss
+r097,ISS-09,Duplicate blog topics,quality_miss
+r056,ISS-09,Duplicate blog topics,quality_miss
+r015,ISS-09,Duplicate blog topics,quality_miss
+r067,ISS-10,Done tasks reappear as pending,bug
+r026,ISS-10,Done tasks reappear as pending,bug
+r086,ISS-10,Done tasks reappear as pending,bug
+r045,ISS-10,Done tasks reappear as pending,bug
+r004,ISS-10,Done tasks reappear as pending,bug
+r064,ISS-10,Done tasks reappear as pending,bug
+r023,ISS-10,Done tasks reappear as pending,bug
+r087,ISS-11,Alert when a featured snippet is lost,feature_request
+r046,ISS-11,Alert when a featured snippet is lost,feature_request
+r005,ISS-11,Alert when a featured snippet is lost,feature_request
+r065,ISS-11,Alert when a featured snippet is lost,feature_request
+r024,ISS-11,Alert when a featured snippet is lost,feature_request
+r075,ISS-12,Brand kit moved to Context Manager,training_gap
+r034,ISS-12,Brand kit moved to Context Manager,training_gap
+r094,ISS-12,Brand kit moved to Context Manager,training_gap
+r053,ISS-12,Brand kit moved to Context Manager,training_gap
+r012,ISS-12,Brand kit moved to Context Manager,training_gap
+r072,ISS-12,Brand kit moved to Context Manager,training_gap
+r031,ISS-12,Brand kit moved to Context Manager,training_gap
+r090,ISS-13,Multiple POCs per client,feature_request
+r049,ISS-13,Multiple POCs per client,feature_request
+r008,ISS-13,Multiple POCs per client,feature_request
+r068,ISS-13,Multiple POCs per client,feature_request
+r027,ISS-13,Multiple POCs per client,feature_request
+r074,ISS-14,Download filtered data,feature_request
+r033,ISS-14,Download filtered data,feature_request
+r093,ISS-14,Download filtered data,feature_request
+r052,ISS-14,Download filtered data,feature_request
+r011,ISS-14,Download filtered data,feature_request
+r071,ISS-14,Download filtered data,feature_request
+r030,ISS-14,Download filtered data,feature_request

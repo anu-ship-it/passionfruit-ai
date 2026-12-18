@@ -1,0 +1,9 @@
+.env
+data/
+cache/
+logs/
+__pycache__/
+*.pyc
+.venv/
+out/*_debug.csv
+out/private_founder_interview_prep.pdf
